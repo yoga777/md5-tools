@@ -1,0 +1,31 @@
+// Small built-in dictionary of very common passwords.
+// Lets the reverse lookup answer instantly (and offline) for the hashes
+// people most often try, before falling back to public rainbow tables.
+export const COMMON_PASSWORDS: string[] = [
+  "", "123456", "123456789", "12345", "12345678", "1234567", "1234567890",
+  "1234", "123123", "111111", "12345678910", "123321", "123456a", "1q2w3e4r",
+  "qwerty", "qwerty123", "qwertyuiop", "password", "password1", "password123",
+  "passw0rd", "p@ssw0rd", "admin", "admin123", "administrator", "root",
+  "letmein", "welcome", "welcome1", "login", "abc123", "abcd1234", "abc",
+  "test", "test123", "guest", "user", "user123", "demo", "default",
+  "iloveyou", "monkey", "dragon", "football", "baseball", "superman",
+  "batman", "master", "hello", "freedom", "whatever", "princess",
+  "sunshine", "michael", "shadow", "ashley", "bailey", "charlie",
+  "jordan", "taylor", "computer", "michelle", "jessica", "pepper",
+  "123qwe", "zxcvbnm", "asdfgh", "asdfghjkl", "1qaz2wsx", "qazwsx",
+  "starwars", "killer", "george", "samsung", "indonesia", "jakarta",
+  "bandung", "surabaya", "sayang", "cinta", "bismillah", "indonesia123",
+  "garuda", "merdeka", "rahasia", "sandi", "kata sandi", "changeme",
+  "secret", "secret123", "god", "sex", "123", "1234 ", "000000", "654321",
+  "7777777", "888888", "999999", "159753", "147258", "5201314",
+  "football1", "soccer", "hockey", "chelsea", "liverpool", "arsenal",
+  "naruto", "pokemon", "batman123", "superman123", "spiderman",
+  "trustno1", "hunter2", "snoopy", "mickey", "violet", "orange",
+  "banana", "apple", "strawberry", "chocolate", "coffee", "summer",
+  "winter", "spring", "autumn", "january", "february", "monday",
+  "friday", "sunday", "matrix", "internet", "service", "server",
+  "linux", "windows", "ubuntu", "debian", "oracle", "cisco", "mysql",
+  "php", "java", "python", "golang", "admin2024", "admin2025",
+  "pass", "pass123", "word", "word123", "love", "loveyou", "lovers",
+  "single", "alone", "happy", "smile", "flower", "rainbow",
+];

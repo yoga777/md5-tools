@@ -3,7 +3,7 @@ import Nav from "@/components/Nav";
 import "./globals.css";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://yoga777.github.io/md5-tools";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://md5tools.yogalab.my.id";
 
 const DESCRIPTION =
   "Tools MD5 online gratis: pecahkan (decode) hash MD5, buat hash dari teks dan file, bandingkan dua hash, plus API reverse lookup — cepat dan tanpa daftar.";

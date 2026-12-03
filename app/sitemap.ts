@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 
 const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://yoga777.github.io/md5-tools";
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://md5tools.yogalab.my.id";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-12-03");

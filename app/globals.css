@@ -196,3 +196,53 @@ pre.json {
 }
 .statusline { margin-top: 12px; font-size: 12px; color: var(--muted); }
 .statusline b { color: var(--fg); }
+
+/* --- navigation --- */
+.mainnav { display: flex; gap: 6px; align-items: center; }
+.mainnav .navlink { white-space: nowrap; }
+.navlink.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+section[id] { scroll-margin-top: 84px; }
+html { scroll-behavior: smooth; }
+@media (max-width: 860px) {
+  .topbar-inner { flex-wrap: wrap; height: auto; padding-top: 10px; padding-bottom: 10px; row-gap: 10px; }
+  .mainnav { order: 3; width: 100%; overflow-x: auto; padding-bottom: 2px; }
+  section[id] { scroll-margin-top: 120px; }
+}
+
+/* --- theme toggle + dark mode --- */
+.themebtn {
+  width: 40px; height: 40px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--card);
+  color: var(--muted); cursor: pointer; flex-shrink: 0; margin-left: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.themebtn:hover { color: var(--primary); border-color: var(--primary); }
+:root { color-scheme: light; }
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c0e1d;
+  --card: #141731;
+  --border: #252947;
+  --input: #3b4069;
+  --fg: #eceefc;
+  --muted: #a2a6c8;
+  --accent-bg: #1d2145;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.55);
+}
+:root[data-theme="dark"] .topbar { background: rgba(12, 14, 29, 0.88); }
+:root[data-theme="dark"] .input,
+:root[data-theme="dark"] .textarea,
+:root[data-theme="dark"] .select { background: #10122a; }
+:root[data-theme="dark"] .digest { color: #c7c9f5; }
+:root[data-theme="dark"] .copybtn:hover { background: rgba(255, 255, 255, 0.1); }
+:root[data-theme="dark"] .alert { background: #0e2a20; border-color: #14532d; }
+:root[data-theme="dark"] .alert.error { background: #331419; border-color: #7f1d1d; }
+:root[data-theme="dark"] .badge.ok { background: #0e2a20; }
+:root[data-theme="dark"] .badge.no { background: #331419; }
+:root[data-theme="dark"] .btn.secondary { background: #eceefc; color: #17182b; }
+:root[data-theme="dark"] .btn.secondary:hover { background: #ffffff; }
+:root[data-theme="dark"] .shimmer {
+  background: linear-gradient(90deg, var(--accent-bg) 25%, #2c3060 50%, var(--accent-bg) 75%);
+  background-size: 200% 100%;
+}
+:root[data-theme="dark"] .kicker { border-color: #343a75; }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Nav from "@/components/Nav";
 import "./globals.css";
 
 const SITE_URL =
@@ -76,27 +76,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="id">
+    <html lang="id" suppressHydrationWarning>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var t="light";try{var saved=localStorage.getItem("md5tools-theme");if(saved==="dark"||saved==="light"){t=saved}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){t="dark"}}catch(e){}document.documentElement.setAttribute("data-theme",t)})();`,
+          }}
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }}
         />
         <main className="shell">
           <div className="col">
-            <header className="topbar">
-              <div className="topbar-inner">
-                <Link href="/" className="logo">
-                  <span className="logo-mark">m5</span>
-                  md5<em>tools</em>
-                </Link>
-                <nav>
-                  <Link href="/api-tester" className="navlink">
-                    Uji API
-                  </Link>
-                </nav>
-              </div>
-            </header>
+            <Nav />
             {children}
           </div>
         </main>

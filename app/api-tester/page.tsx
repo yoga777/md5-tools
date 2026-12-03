@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 
 export default function ApiTester() {
   const [endpoint, setEndpoint] = useState(
@@ -36,7 +37,12 @@ export default function ApiTester() {
 
   return (
     <div className="wrap" style={{ maxWidth: 1100 }}>
-      <header className="hero">
+      <p style={{ margin: "20px 0 0" }}>
+        <Link href="/" className="navlink" style={{ display: "inline-block" }}>
+          ← Kembali ke Tools
+        </Link>
+      </p>
+      <header className="hero" style={{ paddingTop: 20 }}>
         <h1 style={{ fontSize: 28 }}>Penguji API MD5</h1>
         <p>
           Jalankan pencarian reverse dan lihat respons JSON-nya.

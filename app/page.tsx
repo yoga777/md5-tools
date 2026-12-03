@@ -75,7 +75,7 @@ function ReverseLookup() {
   };
 
   return (
-    <section className="card span2">
+    <section className="card span2" id="pecahkan">
       <h2>Pecahkan Hash MD5</h2>
       <p className="sub">
         Cari teks asli di balik sebuah hash. Server menanyakan rainbow table publik dan memverifikasi setiap kandidat dengan hash ulang.
@@ -144,7 +144,7 @@ function TextToMd5() {
   const [text, setText] = useState("");
   const digest = text ? SparkMD5.hash(text) : "";
   return (
-    <section className="card">
+    <section className="card" id="teks">
       <h2>Teks ke MD5</h2>
       <p className="sub">Hash berubah langsung sambil kamu mengetik.</p>
       <div style={{ marginTop: 16 }}>
@@ -202,7 +202,7 @@ function FileToMd5() {
   }, []);
 
   return (
-    <section className="card">
+    <section className="card" id="file">
       <h2>File ke MD5</h2>
       <p className="sub">Checksum file lokal apa pun, dibaca per potongan agar file besar tetap ringan.</p>
       <input
@@ -255,7 +255,7 @@ function CompareHashes() {
   const both = a.trim() !== "" && b.trim() !== "";
   const equal = both && a.trim().toLowerCase() === b.trim().toLowerCase();
   return (
-    <section className="card span3">
+    <section className="card span3" id="bandingkan">
       <div className="compare-flex">
         <div className="head">
           <h2>Bandingkan Hash</h2>

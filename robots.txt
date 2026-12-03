@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yoga777.github.io/md5-tools/sitemap.xml

@@ -28,7 +28,7 @@ export default function ApiTester() {
       );
     } catch (err) {
       setResponse(String(err));
-      setStatus("Request failed");
+      setStatus("Permintaan gagal");
     } finally {
       setBusy(false);
     }
@@ -37,10 +37,9 @@ export default function ApiTester() {
   return (
     <div className="wrap" style={{ maxWidth: 1100 }}>
       <header className="hero">
-        <h1 style={{ fontSize: 28 }}>MD5 API Tester</h1>
+        <h1 style={{ fontSize: 28 }}>Penguji API MD5</h1>
         <p>
-          Send a request to the reverse lookup endpoint and inspect the
-          JSON response.
+          Jalankan pencarian reverse dan lihat respons JSON-nya.
         </p>
       </header>
       <section className="card">
@@ -68,7 +67,7 @@ export default function ApiTester() {
             onClick={send}
             disabled={busy || !endpoint.trim()}
           >
-            {busy ? "Sending…" : "Send"}
+            {busy ? "Mengirim…" : "Kirim"}
           </button>
         </div>
         {status && (
@@ -77,7 +76,7 @@ export default function ApiTester() {
           </p>
         )}
         <pre className="json">
-          {response || "Response will appear here..."}
+          {response || "Respons akan muncul di sini…"}
         </pre>
       </section>
     </div>

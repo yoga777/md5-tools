@@ -20,11 +20,12 @@ export default function RootLayout({
             <header className="topbar">
               <div className="topbar-inner">
                 <Link href="/" className="logo">
-                  md5<span className="accent">.</span>tools
+                  <span className="logo-mark">m5</span>
+                  md5<em>tools</em>
                 </Link>
                 <nav>
                   <Link href="/api-tester" className="navlink">
-                    API Tester
+                    Uji API
                   </Link>
                 </nav>
               </div>

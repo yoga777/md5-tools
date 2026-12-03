@@ -19,7 +19,7 @@ function CopyButton({ text }: { text: string }) {
         } catch {}
       }}
     >
-      {copied ? "Copied" : "Copy"}
+      {copied ? "Tersalin" : "Salin"}
     </button>
   );
 }
@@ -49,7 +49,7 @@ function ReverseLookup() {
     if (!HASH_RE.test(h)) {
       setState({
         kind: "error",
-        message: "Enter a valid 32-character hexadecimal MD5 hash.",
+        message: "Masukkan hash MD5 hex 32 karakter yang valid.",
       });
       return;
     }
@@ -66,23 +66,23 @@ function ReverseLookup() {
       } else {
         setState({
           kind: "error",
-          message: "Plaintext not found in available databases.",
+          message: "Teks asli tidak ditemukan di database yang tersedia.",
         });
       }
     } catch {
-      setState({ kind: "error", message: "Lookup failed. Try again." });
+      setState({ kind: "error", message: "Pencarian gagal. Coba lagi." });
     }
   };
 
   return (
     <section className="card span2">
-      <h2>Reverse MD5 lookup</h2>
+      <h2>Pecahkan Hash MD5</h2>
       <p className="sub">
-        Find the original text behind a hash. Queries public rainbow tables.
+        Cari teks asli di balik sebuah hash. Server menanyakan rainbow table publik dan memverifikasi setiap kandidat dengan hash ulang.
       </p>
       <div style={{ marginTop: 24 }}>
         <label className="label" htmlFor="lookup-hash">
-          Hash to crack
+          Hash yang mau dipecahkan
         </label>
         <div className="row">
           <input
@@ -100,14 +100,14 @@ function ReverseLookup() {
             disabled={!valid || state.kind === "loading"}
             onClick={crack}
           >
-            {state.kind === "loading" ? "Cracking…" : "Crack"}
+            {state.kind === "loading" ? "Memecahkan…" : "Pecahkan"}
           </button>
         </div>
       </div>
       <div className="result">
         {state.kind === "idle" && (
           <p className="hint">
-            Paste a 32-character hex hash above, then run the lookup.
+            Tempel hash hex 32 karakter di atas, lalu jalankan.
           </p>
         )}
         {state.kind === "loading" && (
@@ -119,8 +119,8 @@ function ReverseLookup() {
         {state.kind === "found" && (
           <div className="alert">
             <div className="hint" style={{ marginBottom: 6 }}>
-              Plaintext recovered
-              {state.source ? ` · source: ${state.source}` : ""}
+              Berhasil dipecahkan
+              {state.source ? ` · sumber: ${state.source}` : ""}
             </div>
             <div className="big mono">{state.plaintext}</div>
             <div style={{ marginTop: 8 }}>
@@ -129,12 +129,12 @@ function ReverseLookup() {
           </div>
         )}
         {state.kind === "error" && (
-          <div className="alert error">No result — {state.message}</div>
+          <div className="alert error">Tidak ditemukan — {state.message}</div>
         )}
       </div>
       <p className="foot" style={{ borderTop: "1px solid var(--border)" }}>
-        Success depends on the hash existing in a public database. No
-        guarantee of a match.
+        Keberhasilan tergantung hash-nya ada di database publik. Tidak ada
+        jaminan cocok.
       </p>
     </section>
   );
@@ -145,12 +145,12 @@ function TextToMd5() {
   const digest = text ? SparkMD5.hash(text) : "";
   return (
     <section className="card">
-      <h2>Text to MD5</h2>
-      <p className="sub">Hashes as you type.</p>
+      <h2>Teks ke MD5</h2>
+      <p className="sub">Hash berubah langsung sambil kamu mengetik.</p>
       <div style={{ marginTop: 16 }}>
         <textarea
           className="textarea"
-          placeholder="Type or paste text here."
+          placeholder="Ketik atau tempel teks di sini…"
           value={text}
           onChange={(e) => setText(e.target.value)}
           aria-label="Input text"
@@ -160,7 +160,7 @@ function TextToMd5() {
         {digest ? (
           <Digest value={digest} />
         ) : (
-          <p className="hint">The digest appears here.</p>
+          <p className="hint">Hasil hash akan muncul di sini.</p>
         )}
       </div>
     </section>
@@ -193,7 +193,7 @@ function FileToMd5() {
       }
     };
     reader.onerror = () => {
-      setInfo("Could not read that file.");
+      setInfo("File tidak bisa dibaca.");
       setBusy(false);
     };
     const readNext = () =>
@@ -203,8 +203,8 @@ function FileToMd5() {
 
   return (
     <section className="card">
-      <h2>File to MD5</h2>
-      <p className="sub">Checksum of any local file.</p>
+      <h2>File ke MD5</h2>
+      <p className="sub">Checksum file lokal apa pun, dibaca per potongan agar file besar tetap ringan.</p>
       <input
         ref={inputRef}
         type="file"
@@ -233,17 +233,17 @@ function FileToMd5() {
         }}
       >
         <span style={{ fontSize: 20 }}>↑</span>
-        <span>Drop a file or browse</span>
+        <span>Jatuhkan file di sini atau klik untuk memilih</span>
       </div>
       <div style={{ marginTop: 16 }}>
-        {busy && <p className="hint">Hashing {info}…</p>}
+        {busy && <p className="hint">Menghitung {info}…</p>}
         {!busy && digest && (
           <>
             <p className="hint" style={{ marginBottom: 8 }}>{info}</p>
             <Digest value={digest} />
           </>
         )}
-        {!busy && !digest && <p className="hint">No file selected yet.</p>}
+        {!busy && !digest && <p className="hint">Belum ada file dipilih.</p>}
       </div>
     </section>
   );
@@ -258,8 +258,8 @@ function CompareHashes() {
     <section className="card span3">
       <div className="compare-flex">
         <div className="head">
-          <h2>Compare hashes</h2>
-          <p className="sub">Case-insensitive, checked live.</p>
+          <h2>Bandingkan Hash</h2>
+          <p className="sub">Tidak peka huruf besar/kecil, dicek langsung.</p>
         </div>
         <div style={{ flex: 1, display: "grid", gap: 16 }}>
           <div className="compare-inputs" style={{ display: "grid" }}>
@@ -290,10 +290,10 @@ function CompareHashes() {
           </div>
           {both ? (
             <span className={`badge ${equal ? "ok" : "no"}`}>
-              {equal ? "✓ Identical" : "✕ Different"}
+              {equal ? "✓ Identik" : "✕ Berbeda"}
             </span>
           ) : (
-            <p className="hint">Fill both hashes to compare them.</p>
+            <p className="hint">Isi kedua hash untuk membandingkannya.</p>
           )}
         </div>
       </div>
@@ -305,10 +305,11 @@ export default function Home() {
   return (
     <div className="wrap">
       <header className="hero">
-        <h1>Hash, crack, compare.</h1>
+        <p className="kicker">Tools MD5 Online</p>
+        <h1>Hash MD5: buat, pecahkan, bandingkan.</h1>
         <p>
-          Reverse lookups, live text hashing, and file checksums in one
-          place.
+          Pecahkan hash, buat checksum teks dan file, dan bandingkan dua
+          hash — semua dalam satu halaman.
         </p>
       </header>
       <div className="grid">
